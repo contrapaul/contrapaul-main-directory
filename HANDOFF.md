@@ -1,5 +1,25 @@
 # HANDOFF.md
 
+## 2026-12-16: galaxy updated live at /galaxy/
+
+### Asked
+
+Put the galaxy live at contrapaul.com/galaxy as a fun feature, not as the landing page.
+
+### Changed
+
+- The galaxy was already on `main` (PR 5) in an older version. This release adds commit 9b991d3, left out on 2026-12-10: no intro overlay, and MakerWorld, Instagram and YouTube as planets around About.
+- The landing page is untouched, and nothing on it links to the galaxy.
+- **Left out:** commit 472ce4d on `landing-live` (the smaller video reel), which is still unreleased.
+
+### Open
+
+- 18 of 44 descriptions, and the media box on every page planet, still show `[Paul]` placeholders to visitors.
+- `/galaxy/` still has `noindex`.
+- trivia.contrapaul.com answers 401 (login), so its star leads to a login prompt.
+- Starfighters and My projects are on the landing page but not in the galaxy.
+- Real phone check.
+
 ## 2026-12-10 (ninth pass): the video landing page goes live
 
 ### Asked
@@ -188,6 +208,26 @@ A real phone or any Safari. The local Python server does not answer range reques
 ### Open
 
 Paul to choose the crop, and whether to make a tall video. Check that the worksheet in shot 2 is not student work. The breadboard screen in the last shot shows a wifi name.
+
+## 2026-11-26: intro overlay off, About gets planets
+
+### Asked
+
+Remove the "Paul Kwiatkowski" title and description in the bottom left of the zoomed-out view. Add planets to the centre (About) star that link to Instagram, MakerWorld and so on.
+
+### Changed
+
+- **Intro overlay:** hidden on the map (visually hidden, so screen readers and the no-WebGL page still get the name, description and hint). The "Pick a star..." hint goes with it.
+- **About planets:** MakerWorld, Instagram and YouTube are now planets orbiting the About star (`about/makerworld`, `about/instagram`, `about/youtube`), using the three links About already had. Descriptions are `[Paul]` placeholders. The old link chips in the About panel are gone; the panel now lists the planets and a "Visit the About page" button.
+- Cache keys bumped to `?v=4`.
+
+### Verified
+
+`npm test` 32 pass (the About test now checks the three planets). Headless Chromium at 1280x800 and 375x812: no overlay at the root, About shows three orbiting planets, the Instagram planet opens its panel with "Open page". 60 fps, only localhost requested, no console errors.
+
+### Open
+
+Any other social links Paul wants (only these three were in the data). Real phone check.
 
 ## 2026-11-23 (evening): Paul's second review
 
