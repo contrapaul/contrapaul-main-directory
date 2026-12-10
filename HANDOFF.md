@@ -1,5 +1,49 @@
 # HANDOFF.md
 
+## 2026-12-10 (eighth pass): Breadboard, smaller text, lower-case
+
+### Asked
+
+Replace Macropad with Breadboard, make the byline and menu slightly smaller, and use all lower-case.
+
+### Changed
+
+- **Edu, Tools:** Breadboard (`edu.contrapaul.com/tools/breadboard/`) replaces Macropad in the drop down and the site map.
+- **Size:** byline, menu and drop down links are about 10% smaller on desktop and 6% smaller for the byline and menu on phones. Row height is unchanged.
+- **Case:** the whole page, site map included, is lower-case through one `text-transform` rule on `body`. The HTML keeps its capitals.
+
+### Verified
+
+App browser at 320x568, 375x812, 812x375 and 1440x810: no capitals left, everything fits. The Breadboard link answers 200.
+
+### Open
+
+The DESIGN sign shot. Whether the worksheet in the second shot is a student's work. Safari and a real phone are still unchecked.
+
+## 2026-12-10 (seventh pass): vertical drop downs, shorter byline, Instrument Sans
+
+### Asked
+
+Drop down links vertical and tighter. Remove "based in Shenzhen, China." from the byline. More font ideas, as Paul is not sold on Lexend.
+
+### Changed
+
+- **Drop downs:** each list hangs under its own word, one link per line, 30px rows (was 44px). On rotated phones the long lists take two columns, because seven rows do not fit.
+- **Byline:** "Paul Kwiatkowski, Design Technology educator, maker, and creator". Upright phones keep the short version.
+- **Font:** Paul chose Instrument Sans from a second gallery of nine (gallery now removed). One variable file in `WEB/InstrumentSans/` with its OFL licence, cut down to Latin letters from the source font in the make repo. The text over the video is a step bolder than in the gallery, because it looked thin on the pale shots. `WEB/Lexend/` is deleted, as nothing else used it.
+
+### Decided
+
+Paul says the "Student2.4G" name in the last shot is fine.
+
+### Verified
+
+App browser at 320x568, 375x812, 812x375 and 1440x810: every list fits and no site map labels overlap. Escape closes a list.
+
+### Open
+
+The DESIGN sign shot. Whether the worksheet in the second shot is a student's work. Safari and a real phone are still unchecked.
+
 ## 2026-12-10 (sixth pass): plain crop, much lighter filter
 
 ### Asked
