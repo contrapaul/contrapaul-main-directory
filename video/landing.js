@@ -14,7 +14,7 @@ function start() { reel.play().catch(label); }
 // Safari will not play a video from a host that ignores range requests, and
 // Cloudflare's pages.dev previews do. Fetch the whole file once and play that.
 reel.addEventListener('error', async () => {
-  const res = await fetch('media/wide.mp4');
+  const res = await fetch('/video/media/wide.mp4');
   if (!res.ok) return;
   reel.src = URL.createObjectURL(await res.blob());
   start();

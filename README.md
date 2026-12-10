@@ -4,7 +4,8 @@ Main landing page and personal hub for contrapaul.com.
 ```
 /
 ├── index.html      — Main landing page
-├── style.css       — Stylesheet (no external dependencies)
+├── video/          : Landing page styles, script and background video
+├── style.css       : Stylesheet for about.html
 ├── robots.txt      — Search crawler rules
 ├── sitemap.xml     — Search sitemap
 ├── _headers        — Cloudflare Pages HTTP headers

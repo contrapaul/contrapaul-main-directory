@@ -1,5 +1,25 @@
 # HANDOFF.md
 
+## 2026-12-10 (ninth pass): the video landing page goes live
+
+### Asked
+
+Replace the live contrapaul.com with this work. Paul will shoot more video and edit the reel differently on 2026-12-11.
+
+### Changed
+
+- **Root:** `index.html` is now the video landing page, without `noindex`. Its styles, script and footage stay in `video/`, and `/video/` redirects to `/`.
+- **Old page:** still in git as `index.html` at commit e7d4b02. `style.css` stays, because `about.html` uses it.
+- **Left out:** commit 9b991d3 (galaxy intro overlay and About planets), which is on `galaxy-demo` and `video-landing` but was never merged. The release was built from `main` on `landing-live`.
+
+### To swap the reel
+
+Replace `video/media/wide.mp4` (no sound, under Cloudflare's 25 MB file limit) and `video/media/poster.jpg` (its first frame).
+
+### Open
+
+The DESIGN sign shot makes the text hard to read. Safari and a real phone are still unchecked.
+
 ## 2026-12-10 (eighth pass): Breadboard, smaller text, lower-case
 
 ### Asked

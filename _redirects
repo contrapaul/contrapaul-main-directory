@@ -2,3 +2,6 @@
 # https://developers.cloudflare.com/pages/configuration/redirects/
 # Force www → root (handled by Cloudflare DNS, but belt-and-suspenders)
 https://www.contrapaul.com/* https://contrapaul.com/:splat 301
+# The landing page was previewed at /video/ before it moved to the root
+/video / 302
+/video/ / 302
