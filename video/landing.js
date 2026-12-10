@@ -23,7 +23,7 @@ reel.addEventListener('error', async () => {
 const wantsStill = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 if (wantsStill) label(); else start();
 
-// Link groups: one open at a time, all in the same space under the menu.
+// Link groups: one open at a time, each under its own word.
 const groups = [...document.querySelectorAll('.menu button')];
 function open(group) {
   for (const b of groups) {

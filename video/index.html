@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#121214">
 <link rel="icon" href="data:,">
 <title>contrapaul</title>
-<link rel="preload" href="/WEB/Lexend/Lexend-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/WEB/InstrumentSans/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="landing.css">
 </head>
 <body>
@@ -19,17 +19,12 @@
 <main class="hero">
 <div class="intro">
 <h1>contrapaul</h1>
-<p class="byline"><span class="byline-full">Paul Kwiatkowski, Design Technology educator, maker, and creator based in Shenzhen, China.</span><span class="byline-short">Paul Kwiatkowski // designer / educator / maker</span></p>
+<p class="byline"><span class="byline-full">Paul Kwiatkowski, Design Technology educator, maker, and creator</span><span class="byline-short">Paul Kwiatkowski // designer / educator / maker</span></p>
 <nav class="menu" aria-label="Main">
+<div class="item">
 <a href="https://edu.contrapaul.com/" class="has-more">Edu</a>
 <button type="button" class="more" aria-label="Edu: curriculum and tools" aria-expanded="false" aria-controls="menu-edu"></button>
-<button type="button" aria-expanded="false" aria-controls="menu-games">Games</button>
-<button type="button" aria-expanded="false" aria-controls="menu-projects">Projects</button>
-<button type="button" aria-expanded="false" aria-controls="menu-about">About</button>
-</nav>
-<!-- All groups share one space, so nothing moves when one opens. -->
-<div class="slot">
-<div id="menu-edu">
+<div id="menu-edu" class="drop">
 <ul aria-label="Curriculum">
 <li><a href="https://edu.contrapaul.com/curriculum/"><b>Curriculum</b></a></li>
 <li><a href="https://edu.contrapaul.com/curriculum/dp/">DP</a></li>
@@ -37,12 +32,15 @@
 </ul>
 <ul aria-label="Tools">
 <li><a href="https://edu.contrapaul.com/tools/"><b>Tools</b></a></li>
-<li><a href="https://edu.contrapaul.com/tools/macropad/">Macropad</a></li>
+<li><a href="https://edu.contrapaul.com/tools/breadboard/">Breadboard</a></li>
 <li><a href="https://edu.contrapaul.com/tools/DT-IA-Guide/">IA guide</a></li>
 <li><a href="https://edu.contrapaul.com/tools/Auditorium">Auditorium</a></li>
 </ul>
 </div>
-<ul id="menu-games" aria-label="Games">
+</div>
+<div class="item">
+<button type="button" aria-expanded="false" aria-controls="menu-games">Games</button>
+<ul id="menu-games" class="drop" aria-label="Games">
 <li><a href="https://blurt.contrapaul.com/">Blurt</a></li>
 <li><a href="https://tome.contrapaul.com/">Tome of Secrets</a></li>
 <li><a href="https://duoshan.contrapaul.com/">DuoShan</a></li>
@@ -51,7 +49,10 @@
 <li><a href="https://flashstone.contrapaul.com/">Flashstone</a></li>
 <li><a href="https://starfighters.contrapaul.com/">Starfighters</a></li>
 </ul>
-<ul id="menu-projects" aria-label="Projects">
+</div>
+<div class="item">
+<button type="button" aria-expanded="false" aria-controls="menu-projects">Projects</button>
+<ul id="menu-projects" class="drop" aria-label="Projects">
 <li><a href="https://make.contrapaul.com/">Make</a></li>
 <li><a href="https://make.contrapaul.com/projects/">My projects</a></li>
 <li><a href="https://build.contrapaul.com/">Build</a></li>
@@ -59,11 +60,15 @@
 <li><a href="https://cloud.contrapaul.com/">Cloud</a></li>
 <li><a href="https://bloodbowl.contrapaul.com/">Blood Bowl</a></li>
 </ul>
-<ul id="menu-about" aria-label="About">
+</div>
+<div class="item">
+<button type="button" aria-expanded="false" aria-controls="menu-about">About</button>
+<ul id="menu-about" class="drop" aria-label="About">
 <li><a href="/about">About Paul</a></li>
 <li><a href="https://blog.contrapaul.com/">Blog</a></li>
 </ul>
 </div>
+</nav>
 </div>
 <div class="hero-foot">
 <a href="#sitemap">Site map</a>
@@ -81,7 +86,7 @@
 <li><a href="https://edu.contrapaul.com/curriculum/dp/"><b>DP Design</b> <span>Companion to the textbook, with interactive tools and audio</span></a></li>
 <li><a href="https://edu.contrapaul.com/curriculum/myp/"><b>MYP Design</b> <span>MYP Design units</span></a></li>
 <li><a href="https://edu.contrapaul.com/tools/"><b>Tools</b> <span>All interactive tools</span></a></li>
-<li><a href="https://edu.contrapaul.com/tools/macropad/"><b>Macropad</b> <span>Wiring diagrams and working code for ESP32 projects</span></a></li>
+<li><a href="https://edu.contrapaul.com/tools/breadboard/"><b>Breadboard</b> <span>Wire parts on a virtual breadboard and run real CircuitPython</span></a></li>
 <li><a href="https://edu.contrapaul.com/tools/DT-IA-Guide/"><b>IA guide</b> <span>DP Design Technology IA guide</span></a></li>
 <li><a href="https://edu.contrapaul.com/tools/Auditorium"><b>Auditorium</b> <span>Seating plan builder</span></a></li>
 </ul>

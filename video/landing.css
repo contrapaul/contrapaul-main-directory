@@ -1,8 +1,6 @@
-@font-face { font-family: 'Lexend'; font-weight: 400; font-display: swap; src: url('/WEB/Lexend/Lexend-Regular.woff2') format('woff2'); }
-@font-face { font-family: 'Lexend'; font-weight: 500; font-display: swap; src: url('/WEB/Lexend/Lexend-Medium.woff2') format('woff2'); }
-@font-face { font-family: 'Lexend'; font-weight: 600; font-display: swap; src: url('/WEB/Lexend/Lexend-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-weight: 400 700; font-display: swap; src: url('/WEB/InstrumentSans/InstrumentSans.woff2') format('woff2'); }
 :root {
-  --font: 'Lexend', system-ui, sans-serif;
+  --font: 'Instrument Sans', system-ui, sans-serif;
   --ink: #121214;
   --paper: #fff;
   --quiet: #b9b9bf;
@@ -19,10 +17,12 @@
 html { background: var(--ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--font);
+  text-transform: lowercase;
   color: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
+button { text-transform: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* lvh: the crop must not jump when a phone's address bar slides away. */
@@ -42,7 +42,8 @@ a { color: inherit; text-decoration: none; }
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 3.5rem var(--edge);
+  /* The extra space below leaves room for the longest drop down. */
+  padding: 3.5rem var(--edge) 12rem;
   background: var(--dim);
   text-shadow: var(--shadow);
   overflow: clip;
@@ -56,15 +57,15 @@ a { color: inherit; text-decoration: none; }
   background: radial-gradient(closest-side, var(--dim-centre), transparent);
 }
 h1 {
-  font-size: min(11vw, 16vh, 4rem);
-  font-weight: 500;
+  font-size: min(11.5vw, 17vh, 4.2rem);
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
 }
 .byline {
   padding-top: 0.6rem;
-  font-size: min(0.92rem, 3.4vw);
-  font-weight: 500;
+  font-size: min(0.9rem, 3.4vw);
+  font-weight: 600;
   line-height: 1.45;
   white-space: nowrap;
 }
@@ -73,14 +74,15 @@ h1 {
   display: flex;
   justify-content: center;
   gap: clamp(0rem, 2vw, 1.25rem);
-  margin: 0.75rem 0 0.5rem;
+  margin-top: 0.75rem;
 }
-.menu a, .menu button {
+.item { position: relative; display: flex; }
+.item > a, .item > button {
   min-height: 2.75rem;
   display: flex;
   align-items: center;
   padding: 0 clamp(0.3rem, 1.6vw, 0.5rem);
-  font: 600 clamp(0.8rem, 3.85vw, 1.09rem) var(--font);
+  font: 700 clamp(0.8rem, 3.6vw, 0.98rem) var(--font);
   color: inherit;
   background: none;
   border: 0;
@@ -96,25 +98,33 @@ h1 {
   rotate: 45deg;
 }
 .menu .has-more { padding-right: 0; }
-.menu .more { min-width: 1.75rem; padding-left: 0; margin-left: calc(-1 * clamp(0rem, 2vw, 1.25rem)); }
+.menu .more { min-width: 1.75rem; padding-left: 0; }
 .menu button[aria-expanded='true']::after { margin-top: 0.25em; rotate: 225deg; }
-.menu a:hover, .menu button:hover, .menu [aria-expanded='true'], .slot a:hover { color: var(--accent); }
+.menu a:hover, .menu button:hover, .menu [aria-expanded='true'] { color: var(--accent); }
 
-.slot { display: grid; justify-items: center; }
-.slot > * { grid-area: 1 / 1; visibility: hidden; }
-.slot > .is-open { visibility: visible; }
-/* Inline links, so balance can keep the rows even. */
-.slot ul { max-width: 34rem; list-style: none; text-wrap: balance; }
-.slot li { display: inline-block; }
-.slot small { margin-left: 0.4em; font-size: 0.75rem; font-weight: 400; }
-.slot li a {
-  min-height: 2.75rem;
+/* Each drop down hangs under its own word. */
+.drop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  visibility: hidden;
+  text-align: left;
+  white-space: nowrap;
+}
+.drop.is-open { visibility: visible; }
+.drop, .drop ul { list-style: none; }
+.drop ul + ul { margin-top: 0.4rem; }
+.drop a {
+  min-height: 1.9rem;
   display: flex;
   align-items: center;
-  padding: 0 clamp(0.35rem, 2vw, 0.75rem);
-  font-size: clamp(0.86rem, 4.05vw, 0.98rem);
-  font-weight: 500;
+  padding: 0 clamp(0.3rem, 1.6vw, 0.5rem);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
+.drop small { margin-left: 0.4em; font-size: 0.75rem; font-weight: 500; }
+/* About is last, so its list must not run off a phone's right edge. */
+#menu-about { left: auto; right: 0; }
 
 .hero-foot {
   position: absolute;
@@ -126,7 +136,7 @@ h1 {
   min-height: 2.75rem;
   display: flex;
   align-items: center;
-  font: 500 0.875rem var(--font);
+  font: 600 0.875rem var(--font);
   color: inherit;
   background: none;
   border: 0;
@@ -164,13 +174,16 @@ h2 { font-size: 1.0625rem; font-weight: 600; padding-bottom: 0.6rem; border-bott
 .sitemap a:hover b { color: var(--accent); }
 
 /* The full byline cannot fit on one line of an upright phone. */
-@media (max-width: 48rem) {
+@media (max-width: 40rem) {
   .byline-full { display: none; }
   .byline-short { display: inline; }
 }
-@media (max-width: 43rem) {
-  /* Keeps the Tools row on one line on most phones. */
-  #menu-edu a { padding: 0 0.3rem; font-size: clamp(0.86rem, 3.85vw, 0.98rem); }
+/* Rotated phones: too short for seven links, so long lists take two columns. */
+@media (max-height: 30rem) {
+  .hero { align-items: start; padding: 2rem var(--edge) 3.5rem; }
+  #menu-games, #menu-projects { display: grid; grid: repeat(4, auto) / auto-flow; }
+  #menu-edu { display: flex; }
+  .drop ul + ul { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
