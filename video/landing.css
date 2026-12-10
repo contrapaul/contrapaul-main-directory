@@ -1,0 +1,131 @@
+@font-face {
+  font-family: 'Bespoke Slab';
+  src: url('/WEB/fonts/BespokeSlab-Variable.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+:root {
+  --ink: #121214;
+  --paper: #fff;
+  --quiet: #b9b9bf;
+  --line: rgb(255 255 255 / 0.18);
+  --accent: #ffe536;
+  /* How far the footage is dimmed: everywhere, then extra behind the text and the bottom row. */
+  --dim: rgb(18 18 20 / 0.26);
+  --dim-centre: rgb(18 18 20 / 0.55);
+  --dim-width: 60%;
+  --dim-foot: rgb(18 18 20 / 0.7);
+  --edge: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Bespoke Slab', Georgia, serif;
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* lvh: the crop must not jump when a phone's address bar slides away. */
+.reel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 3.5rem var(--edge);
+  background:
+    linear-gradient(to top, var(--dim-foot), transparent 8rem),
+    radial-gradient(ellipse var(--dim-width) 50% at center, var(--dim-centre) 35%, transparent),
+    var(--dim);
+}
+.intro { text-align: center; }
+h1 {
+  font-size: min(16vw, 24vh, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.intro p {
+  max-width: 25rem;
+  margin: 1rem auto 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.intro nav { display: flex; justify-content: center; gap: clamp(0.25rem, 2vw, 1.25rem); }
+.intro nav a {
+  padding: 0.65rem 0.75rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 150ms;
+}
+.intro nav a:hover { text-decoration-color: var(--accent); }
+
+.hero-foot {
+  position: absolute;
+  inset: auto var(--edge) max(0.5rem, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+}
+.hero-foot a, .hero-foot button {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font: 500 0.9375rem 'Bespoke Slab', Georgia, serif;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.hero-foot [hidden] { display: none; }
+.hero-foot a:hover, .hero-foot button:hover { color: var(--accent); }
+
+.sitemap {
+  background: var(--ink);
+  padding: 2.5rem var(--edge) max(2.5rem, env(safe-area-inset-bottom));
+}
+.sitemap:focus { outline: none; }
+.groups {
+  max-width: 80rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem 2.5rem;
+}
+h2 { font-size: 1.125rem; font-weight: 700; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
+.sitemap ul { list-style: none; padding-top: 0.35rem; }
+.sitemap li a {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  min-height: 2.75rem;
+  padding: 0.7rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.sitemap b { font-weight: 600; }
+.sitemap span { color: var(--quiet); font-size: 0.875rem; }
+.sitemap a:hover b { color: var(--accent); }
+
+@media (max-width: 43rem) {
+  :root { --dim-width: 26rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

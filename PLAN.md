@@ -4,6 +4,10 @@ Asked 2026-11-17: replace the card grid with an interactive star map of the grow
 
 Revised 2026-11-23 after review. Items marked **[confirm]** are suggested defaults Paul has not yet signed off.
 
+## Alternative 2026-12-10: video landing page
+
+Paul asked for a second option: a looping background video, a minimal centre overlay and a footer site map. The prototype is at `/video/` and replaces nothing yet. See `HANDOFF.md`.
+
 ## Direction change 2026-11-23 (later): 3D demo first
 
 Paul's decisions, after reviewing the plan and handoff:
