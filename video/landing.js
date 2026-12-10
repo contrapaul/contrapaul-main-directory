@@ -11,8 +11,33 @@ toggle.hidden = false;
 // A phone in low power mode refuses to start: the poster and a Play button stay.
 function start() { reel.play().catch(label); }
 
+// Safari will not play a video from a host that ignores range requests, and
+// Cloudflare's pages.dev previews do. Fetch the whole file once and play that.
+reel.addEventListener('error', async () => {
+  const res = await fetch('media/wide.mp4');
+  if (!res.ok) return;
+  reel.src = URL.createObjectURL(await res.blob());
+  start();
+}, { once: true });
+
 const wantsStill = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 if (wantsStill) label(); else start();
+
+// Link groups: one open at a time, in the space the description otherwise fills.
+const groups = [...document.querySelectorAll('.menu button')];
+function open(group) {
+  for (const b of groups) b.setAttribute('aria-expanded', b === group);
+  document.querySelector('.slot > .is-open').classList.remove('is-open');
+  document.getElementById(group ? group.getAttribute('aria-controls') : 'menu-none').classList.add('is-open');
+}
+const opened = () => groups.find((b) => b.getAttribute('aria-expanded') === 'true');
+for (const b of groups) b.addEventListener('click', () => open(b === opened() ? null : b));
+document.addEventListener('keydown', (e) => {
+  const group = opened();
+  if (e.key !== 'Escape' || !group) return;
+  open(null);
+  group.focus();
+});
 
 // Comparison for tall screens: /video/?framed aims the crop at each shot's subject.
 // Without it the crop stays in the centre. Each row is [shot start in seconds,
