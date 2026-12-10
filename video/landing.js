@@ -23,12 +23,13 @@ reel.addEventListener('error', async () => {
 const wantsStill = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 if (wantsStill) label(); else start();
 
-// Link groups: one open at a time, in the space the description otherwise fills.
+// Link groups: one open at a time, all in the same space under the menu.
 const groups = [...document.querySelectorAll('.menu button')];
 function open(group) {
-  for (const b of groups) b.setAttribute('aria-expanded', b === group);
-  document.querySelector('.slot > .is-open').classList.remove('is-open');
-  document.getElementById(group ? group.getAttribute('aria-controls') : 'menu-none').classList.add('is-open');
+  for (const b of groups) {
+    b.setAttribute('aria-expanded', b === group);
+    document.getElementById(b.getAttribute('aria-controls')).classList.toggle('is-open', b === group);
+  }
 }
 const opened = () => groups.find((b) => b.getAttribute('aria-expanded') === 'true');
 for (const b of groups) b.addEventListener('click', () => open(b === opened() ? null : b));

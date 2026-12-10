@@ -1,5 +1,44 @@
 # HANDOFF.md
 
+## 2026-12-10 (fifth pass): byline above the links
+
+### Asked
+
+First: title "contrapaul | paul kwiatkowski", no name in the byline, byline above the links. Paul did not like the result, so: back to "contrapaul" and two lines, but above the links.
+
+### Changed
+
+- **Title and byline:** same wording and sizes as the fourth pass. "Two lines" was read as the title on one line and the byline, with the name, on the next.
+- **Position:** the byline is now between the title and the links, and stays visible when a group is open.
+
+### Verified
+
+App browser at 320x568, 375x812, 780x1024, 812x375 and 1440x810: the byline stays on one line and every group fits. Contrast was measured on the rejected version only (byline about 6:1 at its lowest); the byline is now wider and has not been measured again.
+
+### Open
+
+Safari and a real phone are still unchecked. Paul to choose the crop.
+
+## 2026-12-10 (fourth pass): smaller title, one-line byline, Lexend
+
+### Asked
+
+The title is too large, the byline should be on one line, and the font is not right: make a quick gallery of suggestions.
+
+### Changed
+
+- **Title:** about half its old size on desktop (64px, was 120px) and a third smaller on an upright phone.
+- **Byline:** always one line. Below 48rem wide it switches to "Paul Kwiatkowski // designer / educator / maker" (from the site's meta description), because the full sentence cannot fit at a readable size.
+- **Font:** Paul chose Lexend from a gallery of nine (gallery now removed). It is in `WEB/Lexend/` with its OFL licence, copied from the edu repo. The page no longer uses Bespoke Slab.
+
+### Verified
+
+App browser at 320x568, 375x812, 780x1024 and 812x375: the byline stays on one line with nothing off screen.
+
+### Open
+
+Safari and a real phone are still unchecked. Paul to choose the crop.
+
 ## 2026-12-10 (third pass): Edu menu and new link lists on /video/
 
 ### Asked
