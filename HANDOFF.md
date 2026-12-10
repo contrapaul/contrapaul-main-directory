@@ -1,5 +1,25 @@
 # HANDOFF.md
 
+## 2026-12-10 (later): link groups on /video/, pushed to `video-landing`
+
+### Asked
+
+Push the prototype for a phone preview. Group the links: Edu, Games, Projects and About (which also leads to the blog). Games and Projects expand.
+
+### Changed
+
+- **Centre menu:** Edu is a plain link. Games, Projects and About open one at a time in the space the description fills, so nothing moves. Escape closes. About holds the About page and the blog.
+- **Footer:** the same four groups. Edu gained four pages linked from the current landing page. The social links are under About.
+- **Safari fallback:** `pages.dev` previews ignore range requests (200, not 206), which Safari needs for video. If playback fails, `landing.js` fetches the whole file and plays that. contrapaul.com did answer 206 for a font file; not checked there for an mp4.
+
+### Verified
+
+App browser at 320x568, 375x812, 812x375 and 1440x810: groups open, switch and close, nothing overflows, and the fallback plays after a forced load error. Lowest sampled contrast for the new menu: 5.6 to 1 (phone sizes).
+
+### Not verified
+
+Safari or a real phone, including whether the fallback triggers there.
+
 ## 2026-12-10: video landing page prototype at /video/
 
 ### Asked

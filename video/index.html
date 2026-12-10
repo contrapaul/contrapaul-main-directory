@@ -19,13 +19,36 @@
 <main class="hero">
 <div class="intro">
 <h1>contrapaul</h1>
-<p>Paul Kwiatkowski<br>Design Technology educator, maker, and creator based in Shenzhen, China.</p>
-<nav aria-label="Main">
+<nav class="menu" aria-label="Main">
 <a href="https://edu.contrapaul.com/">Edu</a>
-<a href="https://make.contrapaul.com/">Make</a>
-<a href="https://blog.contrapaul.com/">Blog</a>
-<a href="/about">About</a>
+<button type="button" aria-expanded="false" aria-controls="menu-games">Games</button>
+<button type="button" aria-expanded="false" aria-controls="menu-projects">Projects</button>
+<button type="button" aria-expanded="false" aria-controls="menu-about">About</button>
 </nav>
+<!-- The description and the open group share one space, so nothing moves when a group opens. -->
+<div class="slot">
+<p id="menu-none" class="is-open">Paul Kwiatkowski<br>Design Technology educator, maker, and creator based in Shenzhen, China.</p>
+<ul id="menu-games" aria-label="Games">
+<li><a href="https://games.contrapaul.com/">Arcade</a></li>
+<li><a href="https://blurt.contrapaul.com/">Blurt</a></li>
+<li><a href="https://tome.contrapaul.com/">Tome of Secrets</a></li>
+<li><a href="https://duoshan.contrapaul.com/">DuoShan</a></li>
+<li><a href="https://output.contrapaul.com/">Output</a></li>
+<li><a href="https://dart.contrapaul.com/">Dart</a></li>
+</ul>
+<ul id="menu-projects" aria-label="Projects">
+<li><a href="https://make.contrapaul.com/">Make</a></li>
+<li><a href="https://build.contrapaul.com/">Build</a></li>
+<li><a href="https://time.contrapaul.com/">Time</a></li>
+<li><a href="https://cloud.contrapaul.com/">Cloud</a></li>
+<li><a href="https://flashstone.contrapaul.com/">Flashstone</a></li>
+<li><a href="https://bloodbowl.contrapaul.com/">Blood Bowl</a></li>
+</ul>
+<ul id="menu-about" aria-label="About">
+<li><a href="/about">About Paul</a></li>
+<li><a href="https://blog.contrapaul.com/">Blog</a></li>
+</ul>
+</div>
 </div>
 <div class="hero-foot">
 <a href="#sitemap">Site map</a>
@@ -36,22 +59,13 @@
 <footer id="sitemap" class="sitemap" aria-label="Site map" tabindex="-1">
 <div class="groups">
 <section>
-<h2>Main sites</h2>
+<h2>Edu</h2>
 <ul>
 <li><a href="https://edu.contrapaul.com/"><b>edu</b> <span>IB DP Design Technology curriculum, tools and assessment</span></a></li>
-<li><a href="https://make.contrapaul.com/"><b>make</b> <span>Maker and creator portfolio</span></a></li>
-<li><a href="https://blog.contrapaul.com/"><b>blog</b> <span>Portfolio and blog posts</span></a></li>
-<li><a href="https://build.contrapaul.com/"><b>build</b> <span>A talk and a guide on building learning websites with AI</span></a></li>
-<li><a href="/about"><b>about</b> <span>About Paul, and contact</span></a></li>
-</ul>
-</section>
-<section>
-<h2>Tools</h2>
-<ul>
-<li><a href="https://time.contrapaul.com/"><b>time</b> <span>Timetable tool that knows what day it is</span></a></li>
-<li><a href="https://cloud.contrapaul.com/"><b>cloud</b> <span>Live word cloud for a room of phones</span></a></li>
-<li><a href="https://flashstone.contrapaul.com/"><b>flashstone</b> <span>Flashcard app grown into a card game</span></a></li>
-<li><a href="https://bloodbowl.contrapaul.com/"><b>bloodbowl</b> <span>Phone-first Blood Bowl table companion</span></a></li>
+<li><a href="https://edu.contrapaul.com/curriculum/dp/"><b>DP Design</b> <span>Companion to the textbook, with interactive tools and audio</span></a></li>
+<li><a href="https://edu.contrapaul.com/tools/macropad/"><b>Macropad</b> <span>Wiring diagrams and working code for ESP32 projects</span></a></li>
+<li><a href="https://edu.contrapaul.com/tools/DT-IA-Guide/"><b>IA guide</b> <span>DP Design Technology IA guide</span></a></li>
+<li><a href="https://edu.contrapaul.com/tools/Auditorium"><b>Auditorium</b> <span>Seating plan builder</span></a></li>
 </ul>
 </section>
 <section>
@@ -66,8 +80,21 @@
 </ul>
 </section>
 <section>
-<h2>Elsewhere</h2>
+<h2>Projects</h2>
 <ul>
+<li><a href="https://make.contrapaul.com/"><b>make</b> <span>Maker and creator portfolio</span></a></li>
+<li><a href="https://build.contrapaul.com/"><b>build</b> <span>A talk and a guide on building learning websites with AI</span></a></li>
+<li><a href="https://time.contrapaul.com/"><b>time</b> <span>Timetable tool that knows what day it is</span></a></li>
+<li><a href="https://cloud.contrapaul.com/"><b>cloud</b> <span>Live word cloud for a room of phones</span></a></li>
+<li><a href="https://flashstone.contrapaul.com/"><b>flashstone</b> <span>Flashcard app grown into a card game</span></a></li>
+<li><a href="https://bloodbowl.contrapaul.com/"><b>bloodbowl</b> <span>Phone-first Blood Bowl table companion</span></a></li>
+</ul>
+</section>
+<section>
+<h2>About</h2>
+<ul>
+<li><a href="/about"><b>about</b> <span>About Paul, and contact</span></a></li>
+<li><a href="https://blog.contrapaul.com/"><b>blog</b> <span>Portfolio and blog posts</span></a></li>
 <li><a href="https://makerworld.com/en/@Contrapaul/upload"><b>MakerWorld</b> <span>3D models</span></a></li>
 <li><a href="https://www.instagram.com/contrapaul"><b>Instagram</b> <span>@contrapaul</span></a></li>
 <li><a href="https://www.youtube.com/@PaulKwiatkowski"><b>YouTube</b> <span>Videos</span></a></li>
