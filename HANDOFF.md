@@ -1,5 +1,25 @@
 # HANDOFF.md
 
+## 2026-12-10 (sixth pass): plain crop, much lighter filter
+
+### Asked
+
+Use the plain centre crop: the framed one jerks at each new shot. Less of the dark filter, with less opacity and less spread, because it hides the grade and leaves bands of light at the top and above the footer.
+
+### Changed
+
+- **Crop:** plain centre crop only. `?framed` and its `SHOTS` table are gone from `landing.js`.
+- **Filter:** flat dimming 12% (was 26%). The patch behind the text is 28% at its middle (was 55%), and fades out just past the text instead of filling the screen. The fade up from the bottom is gone.
+- **Letters:** a soft dark shadow on the text makes up for some of the lost dimming. The values are `--dim`, `--dim-centre` and `--shadow` in `landing.css`.
+
+### Verified
+
+App browser, paused on several shots at 375x812, 812x375 and 1440x810: no bands, no sideways scroll.
+
+### Open
+
+White text is hard to read over the lit DESIGN sign (about 17 to 20 seconds in), worst for the byline. Contrast there is lower than before and was not measured. Safari and a real phone are still unchecked.
+
 ## 2026-12-10 (fifth pass): byline above the links
 
 ### Asked
