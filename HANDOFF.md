@@ -1,5 +1,31 @@
 # HANDOFF.md
 
+## 2026-12-10: video landing page prototype at /video/
+
+### Asked
+
+Paul: a new landing page with a looping background video, a minimal overlay in the centre and a site map in the footer. See how the current wide footage looks filling a tall phone, and rotated, before making a tall video. Paul has UI ideas but wants to see a first version.
+
+### Built
+
+- `video/` (own folder, `noindex`, same approach as the galaxy demo). `index.html` at the root is untouched.
+- `video/media/wide.mp4` is `testfootage-squished.mp4` with the sound removed and not re-encoded (8.4 MB). The file was asked for as `test footage.mp4`; this was the only video in the repo.
+- `/video/` scales the footage to fill, cropped at the centre. `/video/?framed` moves the crop for each shot (the `SHOTS` table in `landing.js`). The two differ only on tall screens.
+- The video does not start for visitors who ask for reduced motion or data saving. There is a pause button.
+- Wording and links come from the current page and `galaxy/js/sites.js`, some shortened. trivia is left out because the live site answers 401.
+
+### Verified
+
+In the app's browser at 1440x810, 375x812 and 812x375: plays, loops, pause and play work, no sideways scroll, no requests to other hosts. Text contrast sampled once a second through the video: lowest 5.4 to 1. `npm test` 32 pass (galaxy only, nothing there covers this page).
+
+### Not verified
+
+A real phone or any Safari. The local Python server does not answer range requests, which Safari needs for video, so use a Cloudflare preview for that.
+
+### Open
+
+Paul to choose the crop, and whether to make a tall video. Check that the worksheet in shot 2 is not student work. The breadboard screen in the last shot shows a wifi name.
+
 ## 2026-11-23 (evening): Paul's second review
 
 ### Asked
