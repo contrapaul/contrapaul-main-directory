@@ -1,5 +1,25 @@
 # HANDOFF.md
 
+## 2026-12-10 (third pass): Edu menu and new link lists on /video/
+
+### Asked
+
+Edu still opens the site, but also has drop downs for Curriculum and Tools. Games: add Flashstone and Starfighters, remove Arcade for now, mark Output "In progress". Projects: remove Flashstone, add a direct link to Paul's own projects on Make as well as the whole site.
+
+### Changed
+
+- **Edu:** the word is a link, the arrow beside it opens two rows: Curriculum (DP, MYP) and Tools (Macropad, IA guide, Auditorium). The bold row names link to the full pages.
+- **Games and Projects** as asked. "My projects" goes to `make.contrapaul.com/projects/`, Starfighters to `starfighters.contrapaul.com`.
+- **Footer** matches, so the arcade is not linked from this page at the moment.
+
+### Verified
+
+App browser at 320x568, 375x812, 812x375 and 1440x810: every group fits and opens. The new link targets answer 200.
+
+### Open
+
+Paul to pick which tools to feature. Safari and a real phone are still unchecked.
+
 ## 2026-12-10 (later): link groups on /video/, pushed to `video-landing`
 
 ### Asked
