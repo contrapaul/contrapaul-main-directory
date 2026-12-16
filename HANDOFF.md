@@ -1,5 +1,35 @@
 # HANDOFF.md
 
+## 2026-12-10 (tenth pass): smaller reel, so it stops freezing
+
+### Asked
+
+Paul loaded the live site twice and the video stopped about 15 seconds in each time.
+
+### Cause
+
+The likely cause is download speed. The whole file came down from contrapaul.com at 1.2 and 2.1 Mbps on two tries from Paul's Mac, and the reel needed 1.32 Mbps. The stop was not reproduced on the live site itself, but a local server limited to the slower speed made the old file stop again and again.
+
+### Changed
+
+`video/media/wide.mp4` is replaced by two files, both made from it. `landing.js` picks AV1 when the browser says it can play it.
+
+- `reel-av1.mp4`: full size, 0.52 Mbps, 3.4 MB, VMAF 94 against the old file.
+- `reel-h264.mp4`: 1366x720, 0.77 Mbps, 4.9 MB, VMAF 89. For browsers without AV1.
+
+To make them from a new edit (best from a high quality export, not a squeezed one):
+
+    ffmpeg -i edit.mp4 -an -pix_fmt yuv420p -c:v libsvtav1 -preset 5 -crf 38 -g 120 -movflags +faststart reel-av1.mp4
+    ffmpeg -i edit.mp4 -an -pix_fmt yuv420p -vf scale=-2:720 -c:v libx264 -preset slower -crf 25 -g 120 -movflags +faststart reel-h264.mp4
+
+### Verified
+
+App browser, local server limited to 154 KB/s: both new files play past the first loop. AV1 paused once, for under 0.1 s, at the start. H.264 had a few pauses of up to 0.3 s in its first 4 seconds, then none.
+
+### Open
+
+Safari and a real phone are still unchecked. `www.contrapaul.com` has no DNS record.
+
 ## 2026-12-10 (ninth pass): the video landing page goes live
 
 ### Asked
@@ -14,7 +44,7 @@ Replace the live contrapaul.com with this work. Paul will shoot more video and e
 
 ### To swap the reel
 
-Replace `video/media/wide.mp4` (no sound, under Cloudflare's 25 MB file limit) and `video/media/poster.jpg` (its first frame).
+See the tenth pass: the reel is now two files, plus `video/media/poster.jpg` (its first frame).
 
 ### Open
 
