@@ -300,20 +300,6 @@ body {
 .panel-up { display: block; margin-top: 1.25rem; font-size: 0.78rem; color: var(--chrome-dim); }
 
 .media { display: block; width: 100%; border-radius: 8px; margin-bottom: 0.5rem; }
-.media--placeholder {
-  aspect-ratio: 16 / 9;
-  border: 1px dashed var(--chrome-line);
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 0.75rem;
-  font-size: 0.72rem;
-  color: var(--chrome-dim);
-}
-.mini-orbit { width: 48px; height: 48px; border: 1px dashed var(--chrome-line); border-radius: 50%; position: relative; animation: spin 6s linear infinite; }
-.mini-orbit::before { content: ''; position: absolute; inset: 18px; border-radius: 50%; background: var(--chrome-accent); }
-.mini-orbit i { position: absolute; top: -4px; left: 20px; width: 8px; height: 8px; border-radius: 50%; background: var(--chrome-dim); }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- site list (no-JS fallback and sites page) ---------- */
 .fallback { padding: 0 clamp(16px, 3vw, 32px) 48px; max-width: 48rem; }
@@ -324,7 +310,6 @@ body {
 .site-list span { display: block; font-size: 0.85rem; opacity: 0.75; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mini-orbit { animation: none; }
   .map-ready .panel, .map-ready .intro, .tag, .atlas { transition: none; }
 }
 

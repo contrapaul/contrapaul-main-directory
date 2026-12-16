@@ -1,5 +1,20 @@
 # HANDOFF.md
 
+## 2026-12-16 (later): galaxy placeholders hidden
+
+### Asked
+
+Hide the `[Paul]` placeholders on /galaxy/ from visitors until Paul writes them.
+
+### Changed
+
+- `panel.js` skips any description that starts with `[Paul]`, and shows a media box only when a node has `media`. The placeholders stay in `network.js` as the to-do list: replace one with real text and it appears.
+- The styles for the empty media box are gone. Cache keys are `?v=5`. A new test checks that no panel or site map shows `[Paul]`.
+
+### Open
+
+18 descriptions to write, and the other open points from the entry below.
+
 ## 2026-12-16: galaxy updated live at /galaxy/
 
 ### Asked
@@ -14,7 +29,7 @@ Put the galaxy live at contrapaul.com/galaxy as a fun feature, not as the landin
 
 ### Open
 
-- 18 of 44 descriptions, and the media box on every page planet, still show `[Paul]` placeholders to visitors.
+- 18 of 44 descriptions are `[Paul]` placeholders (hidden from visitors since the entry above).
 - `/galaxy/` still has `noindex`.
 - trivia.contrapaul.com answers 401 (login), so its star leads to a login prompt.
 - Starfighters and My projects are on the landing page but not in the galaxy.
