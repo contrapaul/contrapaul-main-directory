@@ -1,5 +1,19 @@
 # HANDOFF.md
 
+## 2026-12-17 (later still): six galaxy descriptions from the homepage
+
+### Asked
+
+Copy the homepage's descriptions into the six galaxy panels that were blank.
+
+### Changed
+
+- Curriculum, MYP Design, Breadboard, MakerWorld, Instagram and YouTube in `galaxy/js/network.js` now use the homepage site map wording.
+
+### Open
+
+12 `[Paul]` descriptions are left to write in `network.js`. They stay hidden from visitors.
+
 ## 2026-12-17 (later): galaxy has every homepage site map link
 
 ### Asked
