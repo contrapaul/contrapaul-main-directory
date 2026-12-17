@@ -1,5 +1,20 @@
 # HANDOFF.md
 
+## 2026-12-17 (night): main merged into landing-live, stray files untracked
+
+### Asked
+
+Merge `main` into `landing-live`, then take the test video and `.DS_Store` out of the branch.
+
+### Changed
+
+- `main` is merged in (8c88d2e). HANDOFF.md was the only conflict, and every entry from both sides is kept.
+- `testfootage-squished.mp4` (8.4 MB, a test export at the repo root) and `.DS_Store` are no longer tracked, so they will not be served once this branch reaches `main`. Both are still on Paul's Mac. `.DS_Store` was already in `.gitignore` but had been committed before; `testfootage-*.mp4` is now ignored too.
+
+### Open
+
+The test video is still in git history, though no longer served. `landing-live` is not on `main` yet, so contrapaul.com still plays the old reel.
+
 ## 2026-12-17 (evening): last galaxy descriptions from Paul
 
 ### Asked

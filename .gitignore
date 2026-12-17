@@ -1,3 +1,5 @@
 node_modules/
 .swarm/
 .DS_Store
+# Local test exports of the reel, not for the site.
+testfootage-*.mp4
