@@ -34,4 +34,6 @@ export const SITES = [
     description: 'Browser first-person shooter.' },
   { id: 'trivia', name: 'trivia.contrapaul.com', url: 'https://trivia.contrapaul.com/', hue: 60,
     description: 'Live trivia night in the browser.' },
+  { id: 'starfighters', name: 'starfighters.contrapaul.com', url: 'https://starfighters.contrapaul.com/', hue: 240,
+    description: 'Roguelike starfighter game.' },
 ];

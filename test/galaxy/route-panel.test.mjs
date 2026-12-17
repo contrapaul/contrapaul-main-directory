@@ -29,6 +29,16 @@ test('panel lists every child, leaves get Open page', () => {
   }
 });
 
+test('[Paul] placeholders never reach visitors; real descriptions do', () => {
+  for (const n of NODES) {
+    if (n.id === 'root') continue;
+    const html = panelHTML(n.id, index);
+    assert.ok(!html.includes('[Paul]'), n.id);
+    if (!n.description.startsWith('[Paul]')) assert.ok(html.includes(esc(n.description)), n.id);
+  }
+  assert.ok(!atlasHTML(index).includes('[Paul]'));
+});
+
 test('atlas lists every node once, escaped, with a fly link and a visit link', () => {
   const html = atlasHTML(index);
   for (const n of NODES) {

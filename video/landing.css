@@ -142,6 +142,8 @@ h1 {
   border: 0;
   cursor: pointer;
 }
+/* Keeps the second link beside the first, with the video button alone on the right. */
+.hero-foot a + a { margin: 0 auto 0 1.25rem; }
 .hero-foot [hidden] { display: none; }
 .hero-foot a:hover, .hero-foot button:hover { color: var(--accent); }
 

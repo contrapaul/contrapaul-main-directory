@@ -67,6 +67,7 @@ One entry per visitor-facing site:
 - `games.contrapaul.com` - school arcade of browser games, no ads or accounts.
 - `time.contrapaul.com` - timetable tool that knows what day it is, with no institution baked in.
 - `flashstone.contrapaul.com` - flashcard app grown into a card game.
+- `starfighters.contrapaul.com` - roguelike starfighter game.
 - `tome.contrapaul.com` - Tome of Secrets, a monster game with contributed art and audio.
 - `duoshan.contrapaul.com` - DuoShan 躲闪, a browser physics team dodgeball game.
 - `output.contrapaul.com` - an automation game for students.
@@ -93,7 +94,7 @@ Examples:
 - `edu/ai` is its own section under `edu`
 - `edu/tools` -> each tool page (`macropad`, `breadboard`, `taskanalysis`, ...; full list in "Full node list")
 - `make` -> `make/tools`, `make/fun`
-- `games` is a site whose children are the games themselves: `games/castle-assault`, `games/recess-dodgeball`, `games/recess-rivals`, `games/runestone-expedition`, `games/void-pirates`, `games/mortis`. There is no separate `games` hub.
+- `games` is a site whose children are the games themselves: `games/castle-assault`, `games/recess-rivals`, `games/runestone-expedition`, `games/void-pirates`, `games/mortis`. There is no separate `games` hub.
 - `bloodbowl` is a leaf site. There is no duplicate `bloodbowl` page under it, and `make/bloodbowl` is not a node.
 - Leaf sites (no children), such as `blurt`, `cloud`, `trivia`, `dart`, `bloodbowl`, use the page panel. **[confirm]**
 

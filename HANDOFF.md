@@ -1,5 +1,90 @@
 # HANDOFF.md
 
+## 2026-12-17 (evening): last galaxy descriptions from Paul
+
+### Asked
+
+Paul sent the wording for the 12 descriptions that were left, and asked for Recess Dodgeball to go (DuoShan replaced it).
+
+### Changed
+
+- `galaxy/js/network.js` has Paul's text for AI, Task Analysis, make's Tools, Languages, Fun and Students, and five games. No `[Paul]` placeholders are left. `panel.js` still hides any new one.
+- Recess Dodgeball is off the map, and a test keeps it off. Only the galaxy changed: the page on games.contrapaul.com was not touched.
+
+## 2026-12-17 (later still): six galaxy descriptions from the homepage
+
+### Asked
+
+Copy the homepage's descriptions into the six galaxy panels that were blank.
+
+### Changed
+
+- Curriculum, MYP Design, Breadboard, MakerWorld, Instagram and YouTube in `galaxy/js/network.js` now use the homepage site map wording.
+
+### Open
+
+12 `[Paul]` descriptions are left to write in `network.js`. They stay hidden from visitors.
+
+## 2026-12-17 (later): galaxy has every homepage site map link
+
+### Asked
+
+Add the links from the homepage site map to the galaxy, and keep the extra links the galaxy already has.
+
+### Changed
+
+- Two of the 26 homepage links were missing. Added Starfighters as a star (`sites.js`, and the plain list in `galaxy/index.html`) and My projects as a planet around make (`network.js`), with the homepage's descriptions. Nothing was removed.
+- The stars are spaced by how many there are, so the others moved a little.
+- A new test fails if the homepage site map gets a link that the galaxy lacks.
+
+## 2026-12-17: Galaxy link on the landing page
+
+### Asked
+
+A small Galaxy link beside Site map.
+
+### Changed
+
+- `index.html` has a "Galaxy" link to `/galaxy/` beside "Site map" at the bottom of the video, in the same style. One rule in `video/landing.css` keeps the two together on the left.
+
+### Open
+
+`/galaxy/` still has `noindex`, so search engines skip it.
+
+## 2026-12-16 (later): galaxy placeholders hidden
+
+### Asked
+
+Hide the `[Paul]` placeholders on /galaxy/ from visitors until Paul writes them.
+
+### Changed
+
+- `panel.js` skips any description that starts with `[Paul]`, and shows a media box only when a node has `media`. The placeholders stay in `network.js` as the to-do list: replace one with real text and it appears.
+- The styles for the empty media box are gone. Cache keys are `?v=5`. A new test checks that no panel or site map shows `[Paul]`.
+
+### Open
+
+18 descriptions to write, and the other open points from the entry below.
+
+## 2026-12-16: galaxy updated live at /galaxy/
+
+### Asked
+
+Put the galaxy live at contrapaul.com/galaxy as a fun feature, not as the landing page.
+
+### Changed
+
+- The galaxy was already on `main` (PR 5) in an older version. This release adds commit 9b991d3, left out on 2026-12-10: no intro overlay, and MakerWorld, Instagram and YouTube as planets around About.
+- The landing page is untouched, and nothing on it links to the galaxy.
+- **Left out:** commit 472ce4d on `landing-live` (the smaller video reel), which is still unreleased.
+
+### Open
+
+- 18 of 44 descriptions are `[Paul]` placeholders (hidden from visitors since the entry above).
+- `/galaxy/` still has `noindex`.
+- trivia.contrapaul.com answers 401 (login), so its star leads to a login prompt.
+- Starfighters and My projects are on the landing page but not in the galaxy.
+- Real phone check.
 ## 2026-12-10 (tenth pass): smaller reel, so it stops freezing
 
 ### Asked
@@ -218,6 +303,26 @@ A real phone or any Safari. The local Python server does not answer range reques
 ### Open
 
 Paul to choose the crop, and whether to make a tall video. Check that the worksheet in shot 2 is not student work. The breadboard screen in the last shot shows a wifi name.
+
+## 2026-11-26: intro overlay off, About gets planets
+
+### Asked
+
+Remove the "Paul Kwiatkowski" title and description in the bottom left of the zoomed-out view. Add planets to the centre (About) star that link to Instagram, MakerWorld and so on.
+
+### Changed
+
+- **Intro overlay:** hidden on the map (visually hidden, so screen readers and the no-WebGL page still get the name, description and hint). The "Pick a star..." hint goes with it.
+- **About planets:** MakerWorld, Instagram and YouTube are now planets orbiting the About star (`about/makerworld`, `about/instagram`, `about/youtube`), using the three links About already had. Descriptions are `[Paul]` placeholders. The old link chips in the About panel are gone; the panel now lists the planets and a "Visit the About page" button.
+- Cache keys bumped to `?v=4`.
+
+### Verified
+
+`npm test` 32 pass (the About test now checks the three planets). Headless Chromium at 1280x800 and 375x812: no overlay at the root, About shows three orbiting planets, the Instagram planet opens its panel with "Open page". 60 fps, only localhost requested, no console errors.
+
+### Open
+
+Any other social links Paul wants (only these three were in the data). Real phone check.
 
 ## 2026-11-23 (evening): Paul's second review
 
