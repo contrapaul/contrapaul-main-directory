@@ -1,5 +1,16 @@
 # HANDOFF.md
 
+## 2026-12-17 (evening): last galaxy descriptions from Paul
+
+### Asked
+
+Paul sent the wording for the 12 descriptions that were left, and asked for Recess Dodgeball to go (DuoShan replaced it).
+
+### Changed
+
+- `galaxy/js/network.js` has Paul's text for AI, Task Analysis, make's Tools, Languages, Fun and Students, and five games. No `[Paul]` placeholders are left. `panel.js` still hides any new one.
+- Recess Dodgeball is off the map, and a test keeps it off. Only the galaxy changed: the page on games.contrapaul.com was not touched.
+
 ## 2026-12-17 (later still): six galaxy descriptions from the homepage
 
 ### Asked

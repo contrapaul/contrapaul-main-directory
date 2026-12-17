@@ -94,7 +94,7 @@ Examples:
 - `edu/ai` is its own section under `edu`
 - `edu/tools` -> each tool page (`macropad`, `breadboard`, `taskanalysis`, ...; full list in "Full node list")
 - `make` -> `make/tools`, `make/fun`
-- `games` is a site whose children are the games themselves: `games/castle-assault`, `games/recess-dodgeball`, `games/recess-rivals`, `games/runestone-expedition`, `games/void-pirates`, `games/mortis`. There is no separate `games` hub.
+- `games` is a site whose children are the games themselves: `games/castle-assault`, `games/recess-rivals`, `games/runestone-expedition`, `games/void-pirates`, `games/mortis`. There is no separate `games` hub.
 - `bloodbowl` is a leaf site. There is no duplicate `bloodbowl` page under it, and `make/bloodbowl` is not a node.
 - Leaf sites (no children), such as `blurt`, `cloud`, `trivia`, `dart`, `bloodbowl`, use the page panel. **[confirm]**
 

@@ -34,7 +34,7 @@ test('hubs have children; about is orbited by its social links', () => {
 });
 
 test('exclusions stay out', () => {
-  for (const id of ['plan', 'send', 'aseprite', 'make/bloodbowl', 'bloodbowl/bloodbowl']) {
+  for (const id of ['plan', 'send', 'aseprite', 'make/bloodbowl', 'bloodbowl/bloodbowl', 'games/recess-dodgeball']) {
     assert.ok(!byId.has(id), id);
     assert.ok(!SITES.some((s) => s.id === id), id);
   }
