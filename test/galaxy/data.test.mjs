@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { SITES } from '../../galaxy/js/sites.js';
 import { NODES, indexNodes } from '../../galaxy/js/network.js';
 
@@ -39,4 +40,13 @@ test('exclusions stay out', () => {
   }
   assert.ok(byId.has('trivia'));
   assert.equal(children.get('bloodbowl').length, 0);
+});
+
+test('every link in the homepage site map is in the galaxy', async () => {
+  const html = await readFile(new URL('../../index.html', import.meta.url), 'utf8');
+  const footer = html.slice(html.indexOf('<footer id="sitemap"'), html.indexOf('</footer>'));
+  const links = [...footer.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  const urls = new Set(NODES.map((n) => n.url.replace('/about.html', '/about')));
+  assert.ok(links.length > 20);
+  assert.deepEqual(links.filter((l) => !urls.has(l)), []);
 });

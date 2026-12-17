@@ -1,5 +1,17 @@
 # HANDOFF.md
 
+## 2026-12-17 (later): galaxy has every homepage site map link
+
+### Asked
+
+Add the links from the homepage site map to the galaxy, and keep the extra links the galaxy already has.
+
+### Changed
+
+- Two of the 26 homepage links were missing. Added Starfighters as a star (`sites.js`, and the plain list in `galaxy/index.html`) and My projects as a planet around make (`network.js`), with the homepage's descriptions. Nothing was removed.
+- The stars are spaced by how many there are, so the others moved a little.
+- A new test fails if the homepage site map gets a link that the galaxy lacks.
+
 ## 2026-12-17: Galaxy link on the landing page
 
 ### Asked

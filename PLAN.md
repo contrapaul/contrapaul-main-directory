@@ -67,6 +67,7 @@ One entry per visitor-facing site:
 - `games.contrapaul.com` - school arcade of browser games, no ads or accounts.
 - `time.contrapaul.com` - timetable tool that knows what day it is, with no institution baked in.
 - `flashstone.contrapaul.com` - flashcard app grown into a card game.
+- `starfighters.contrapaul.com` - roguelike starfighter game.
 - `tome.contrapaul.com` - Tome of Secrets, a monster game with contributed art and audio.
 - `duoshan.contrapaul.com` - DuoShan 躲闪, a browser physics team dodgeball game.
 - `output.contrapaul.com` - an automation game for students.

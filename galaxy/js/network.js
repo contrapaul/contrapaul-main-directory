@@ -56,6 +56,8 @@ const EXTRA = [
     url: 'https://make.contrapaul.com/fun/', description: '[Paul] Make fun hub description.' },
   { id: 'make/fun/students', parent: 'make/fun', kind: 'page', label: 'Students',
     url: 'https://make.contrapaul.com/fun/students', description: '[Paul] Students page description.' },
+  { id: 'make/projects', parent: 'make', kind: 'page', label: 'My projects',
+    url: 'https://make.contrapaul.com/projects/', description: "Everything I've built on one timeline." },
 
   ...['castle-assault', 'recess-dodgeball', 'recess-rivals', 'runestone-expedition', 'void-pirates', 'mortis']
     .map((slug) => ({
