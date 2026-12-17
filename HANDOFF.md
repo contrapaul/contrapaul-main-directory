@@ -1,5 +1,19 @@
 # HANDOFF.md
 
+## 2026-12-17: Galaxy link on the landing page
+
+### Asked
+
+A small Galaxy link beside Site map.
+
+### Changed
+
+- `index.html` has a "Galaxy" link to `/galaxy/` beside "Site map" at the bottom of the video, in the same style. One rule in `video/landing.css` keeps the two together on the left.
+
+### Open
+
+`/galaxy/` still has `noindex`, so search engines skip it.
+
 ## 2026-12-16 (later): galaxy placeholders hidden
 
 ### Asked
